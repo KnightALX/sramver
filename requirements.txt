@@ -1,0 +1,8 @@
+pyyaml>=6.0
+dash>=2.14
+plotly>=5.18
+textual>=0.60
+rich>=13.0
+gdstk>=0.9
+pytest>=8.0
+numpy>=1.24

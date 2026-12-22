@@ -1,0 +1,40 @@
+# sramver 多平台多项目工作区配置示例（Phase 1）
+# 相对路径均相对本 workspace.yaml 所在目录解析，不依赖当前工作目录（cwd）
+schema: sramver.workspace.v1
+name: mem-release-portal
+
+# 各项目独立 Git 元数据仓根目录：meta/<platform>/<project>/
+meta_root: ./meta
+
+# 全局共享内容寻址存储（CAS）：基于 SHA-256 不可变对象，跨项目天然无冲突且自动去重
+# 若需要按平台物理隔离或分别配额，可在下方单个 platform 中设置 blob_store 覆盖
+blob_store: ./cas
+
+# 可选：轻量 SQLite 只读汇总缓存（以各仓 HEAD commit 为失效键，只读不可写时自动降级）
+cache_path: ./index.sqlite
+
+# 默认项目配置模板（平台级 spec_template 可覆盖）
+default_spec: ./symlink_drop_sramver.yaml
+
+# 扫描 data_root 时忽略的目录名通配符
+exclude_projects:
+  - ".*"
+  - "_*"
+  - "tmp*"
+  - "backup*"
+
+platforms:
+  P1A:
+    data_root: /data/sram/P1A/data_collect
+    # 可选：如需按平台物理隔离 CAS，取消注释下一行
+    # blob_store: ./cas/P1A
+    # spec_template: ./specs/P1A.yaml
+    exclude_projects: []
+
+  P1B:
+    data_root: /data/sram/P1B/data_collect
+    exclude_projects: []
+
+  P1C:
+    data_root: /data/sram/P1C/data_collect
+    exclude_projects: []

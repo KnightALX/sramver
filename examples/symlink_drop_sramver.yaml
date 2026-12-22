@@ -1,0 +1,67 @@
+# sramver v2 生产配置示例：macro_a 扁平视图目录规范
+# 适用路径：/data/sram_release/P1A/DemoP1A/macro_a/<view>/<filename>
+schema: sramver.project.v2
+
+views:
+  # 基础视图
+  avm:      {extensions: [".avm"],          text: true,  corner: true}
+  nldm:     {extensions: [".lib"],          text: true,  corner: true}
+  lef:      {extensions: [".lef"],          text: true,  corner: false}
+  db:       {extensions: [".db"],           text: false, corner: false}
+  cpf:      {extensions: [".cpf"],          text: true,  corner: false}
+  gds:      {extensions: [".gds"],          text: false, corner: false}
+  cdl:      {extensions: [".sp", ".cdl"],   text: true,  corner: false}
+
+  # 关闭内置 verilog，改用线上目录名 vlog（避免 .v 扩展名冲突）
+  # 若希望内部仍叫 verilog 而仅导出目录叫 vlog，也可写成：
+  # verilog: {extensions: [".v", ".sv"], text: true, corner: false, dir_name: vlog}
+  verilog:  {enabled: false}
+  vlog:     {extensions: [".v", ".sv"],     text: true,  corner: false}
+
+  # 线上扩展视图
+  fastscan: {extensions: [".mdt"],          text: true,  corner: false}
+  masis:    {extensions: [".masis"],        text: true,  corner: false}
+  ascii:    {extensions: [".ascii"],        text: true,  corner: false}
+
+naming:
+  # 可填入项目固定 instance 列表，或留空由非 corner 视图 / instances.yaml 自动推断
+  instances: []
+  exclude_globs:
+    - "cksum"
+    - "cksum/**"
+    - "*.cksum"
+    - "*.md5"
+    - "*.sha256"
+    - "instances.yaml"
+    - "functional_stim.sp"
+    - "*.lvs.sp"
+    - "*_analytical.lib"
+    - "*_pruned.lib"
+  corner_strip_suffixes: []
+  corner_patterns:
+    - "^(?:ss|tt|ff|fs|sf|hh|ll|ml|hl)[a-z0-9_]*(?:_.*)?$"
+
+  # 遇到未注册的新视图子目录时，按目录下出现频次最高的扩展名自动判定
+  auto_detect_views: true
+  auto_detect_ignore_extensions:
+    - ".log"
+    - ".tmp"
+    - ".bak"
+    - ".swp"
+    - ".cksum"
+    - ".md5"
+    - ".sha256"
+
+gates:
+  early:
+    required_views: []
+    required_slots: {}
+  pre:
+    required_views: ["lef", "vlog", "nldm", "cdl"]
+    required_slots: {}
+  rel:
+    required_views: ["avm", "nldm", "lef", "db", "cpf", "vlog", "gds", "cdl", "fastscan", "masis", "ascii"]
+    required_slots: {}
+  eco:
+    required_views: ["avm", "nldm", "lef", "db", "cpf", "vlog", "gds", "cdl", "fastscan", "masis", "ascii"]
+    required_slots: {}

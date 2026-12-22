@@ -1,0 +1,29 @@
+schema: sramver.project.v2
+views:
+  avm: {extensions: [".avm"], text: true, corner: true}
+  nldm: {extensions: [".lib"], text: true, corner: true}
+  lef: {extensions: [".lef"], text: true, corner: false}
+  db: {extensions: [".db"], text: false, corner: false}
+  cpf: {extensions: [".cpf"], text: true, corner: false}
+  verilog: {extensions: [".v", ".sv"], text: true, corner: false}
+  gds: {extensions: [".gds"], text: false, corner: false}
+  cdl: {extensions: [".sp", ".cdl"], text: true, corner: false}
+naming:
+  instances:
+    - sky130_sram_2kbyte_1rw1r_32x512_8
+    - sram_1rw1r_32_256_8_sky130
+    - sram_2_16_1_freepdk45
+    - sram_2_16_1_scn4m_subm
+  exclude_globs:
+    - "functional_stim.sp"
+    - "*.lvs.sp"
+    - "*_analytical.lib"
+    - "*_pruned.lib"
+  corner_strip_suffixes: []
+  corner_patterns:
+    - "^(?:ss|tt|ff|fs|sf|hh|ll|ml|hl)[a-z0-9_]*(?:_.*)?$"
+gates:
+  early: {required_views: [], required_slots: {}}
+  pre: {required_views: ["lef", "verilog", "nldm", "cdl"], required_slots: {}}
+  rel: {required_views: ["avm", "nldm", "lef", "db", "cpf", "verilog", "gds", "cdl"], required_slots: {}}
+  eco: {required_views: ["avm", "nldm", "lef", "db", "cpf", "verilog", "gds", "cdl"], required_slots: {}}
